@@ -34,14 +34,94 @@
 .chart{position:relative}
 .chart canvas{display:block;width:100%;height:100%}
 .chart-tip{position:absolute;z-index:4;max-width:100%;pointer-events:none;white-space:pre-line;padding:9px 12px;border-radius:6px;background:#242c34;color:#fff;font-size:12px;line-height:1.7;box-shadow:0 4px 12px #11223320}
+#billDialog{width:min(680px,calc(100vw - 26px));max-width:none;max-height:92vh;max-height:92dvh;overflow-y:auto;border:0;border-radius:16px;padding:0;color:var(--ink);box-shadow:0 20px 76px #131c2738}
+#billDialog::backdrop{background:rgba(21,30,41,.5)}
+.bill-body{padding:24px;font-size:13px;line-height:1.65}
+.bill-heading,.bill-year,.bill-actions,#dataSwitch,.ds-options,.file-list div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bill-heading,#dataSwitch,.file-list div{justify-content:space-between}
+.bill-heading h2{font-size:20px;margin:0}
+#billClose,.file-list button{border:0;background:transparent;color:#526273;line-height:1.3;padding:3px 7px;font-size:20px}
+.bill-muted,.bill-card p,.bill-year span{color:#596675}
+.bill-muted{margin:8px 0 14px}
+.bill-year label{font-weight:650}
+.bill-year select{border:1px solid #cdd6dc;padding:6px 10px;border-radius:7px;background:white;color:#213343}
+.bill-year span,.bill-card small{font-size:12px;font-weight:400}
+.bill-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.bill-card{--brand:#345d82;--tint:#f2f7fc;border:1px solid #dce3eb;padding:16px;border-radius:10px}
+.bill-card.mt{--brand:#875817;--tint:#fcf7ed}
+.bill-card h3{font-size:16px;color:var(--brand);margin:0}
+.bill-card p{margin:6px 0 12px;min-height:44px}
+.bill-file{position:relative;display:block;padding:15px 6px;background:var(--tint);border:1px dashed var(--brand);border-radius:8px;color:var(--brand);font-weight:650;text-align:center}
+.bill-file:focus-within,.bill-file:hover{outline:2px solid var(--brand);outline-offset:2px}
+.bill-file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.bill-card details{font-size:12px;color:#475569;margin-top:12px}
+.bill-card summary{cursor:pointer;color:var(--brand)}
+.file-list{max-height:120px;overflow-y:auto}
+.file-list div{flex-wrap:nowrap;font-size:12px;padding-top:6px}
+.file-list span{overflow-wrap:anywhere;min-width:0}
+.file-list button{font-size:17px}
+.bill-privacy,#dataSwitch{background:#edf6f2;color:#1b5848;padding:10px 14px;border-radius:8px;font-size:12px}
+#billStatus{margin-top:12px;overflow-wrap:anywhere;color:#1f5f4d}
+#billStatus.error{color:#a23732}
+.bill-actions{justify-content:flex-end;margin-top:16px}
+.bill-actions button{border:1px solid #d4dce0;font-size:13px;padding:8px 17px}
+#billBuild{color:white;background:#1f5f4d;border-color:#1f5f4d}
+#billDialog button:disabled{opacity:.45;cursor:default}
+#dataSwitch{margin:-5px 0 16px;border:1px solid #c8ded5}
+.ds-options button{border:1px solid #c8ded5;border-radius:6px;padding:6px 10px;background:white;color:#27564a}
+.ds-options button[aria-pressed=true]{background:#1f5f4d;color:white}
+#platforms button:disabled{opacity:.45;cursor:default}
+@media(max-width:600px){.bill-body{padding:16px}.bill-cards{grid-template-columns:1fr;gap:10px}.bill-card{padding:12px}.bill-card p{min-height:0}.bill-file{padding:10px}.bill-year span{width:100%}.ds-options{gap:6px}}
+#couponTable{table-layout:fixed;min-width:760px;border-collapse:separate;border-spacing:0}
+#couponTable th{padding:0;background:#f8f8f7}
+#couponTable th button{display:block;width:100%;border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;text-align:inherit;min-height:44px;padding:10px 14px;white-space:nowrap;touch-action:manipulation}
+#couponTable th:first-child button{padding-left:18px}
+#couponTable th[aria-sort=ascending],#couponTable th[aria-sort=descending],#couponTable th button:hover{color:#145945;background:#e5f1ed}
+.sort-arrow{font-size:14px;font-weight:bold;display:inline-block;width:18px;text-align:center}
+#couponTable tbody td{font-size:13px}
+.table-wrap,.roi-matrix-wrap{contain:layout paint;scrollbar-gutter:stable}
+.roi-matrix th{font-size:11px}
+.roi-matrix td,.roi-matrix th{font-variant-numeric:tabular-nums}
+@media (pointer:fine){.roi-matrix tbody tr:hover td:not(.coupon){background:transparent}}
 </style>
 </head>
 <body>
 <div class="shell" id="app">
 <header class="hero">
   <div><div class="eyebrow">O2O · COUPON PERFORMANCE</div><div class="title">优惠券 GMV &amp; ROI 看板</div><div class="subtitle" id="subtitle">2026-01 至 2026-10｜美团 × 饿了么｜各券每月 ROI 横向对比</div></div>
-  <div class="hero-right"><span id="sourcePill" class="source-pill">纳入分析 1,153,043 行 · 已剔除 146 行未识别券</span><button hidden id="uploadBtn" class="btn primary">导入新 Excel</button><button hidden id="restoreBtn" class="btn subtle">取消预览</button><button class="btn subtle" hidden id="downloadHtml" title="保存当前完整数据和可交互看板">保存公开版</button><button class="btn" data-png="all" title="导出当前筛选下全部表格和图表">导出整页 PNG</button></div>
-</header><div hidden id="adminHelp">导入完整账单并预览，点击「保存公开版」，再到 <a target="_blank" rel="noopener" href="https://github.com/zy031029-create/11122321/upload/main">GitHub 更新看板</a> 上传 index.html 并点击 Commit changes（提交更改）。只有仓库维护者能发布。</div>
+  <div class="hero-right"><span id="sourcePill" class="source-pill">纳入分析 1,153,043 行 · 已剔除 146 行未识别券</span><button id="uploadBtn" type="button" class="btn primary">导入 Excel 账单</button><button class="btn subtle" hidden id="downloadHtml" title="下载当前数据集的完整看板">下载看板 HTML</button><button class="btn" data-png="all" title="导出当前筛选下全部表格和图表">导出整页 PNG</button></div>
+</header><section id="dataSwitch" hidden>
+ <div class="ds-options"><strong>切换看板</strong><button id="showBuiltIn" type="button"></button><button id="showImport" type="button"></button></div>
+ <span id="dataHint"></span>
+</section>
+<div hidden id="adminHelp">下载的 index.html 包含本次看板的全部汇总数据。仅在需要公开更新时，前往 <a target="_blank" rel="noopener" href="https://github.com/zy031029-create/11122321/upload/main">GitHub 更新看板</a> 上传并提交。只有仓库维护者能发布。</div>
+<dialog id="billDialog" aria-labelledby="billTitle">
+ <div class="bill-body">
+  <div class="bill-heading"><h2 id="billTitle">导入平台账单</h2><button id="billClose" aria-label="关闭" type="button">×</button></div>
+  <p class="bill-muted">两家平台的 Excel 可以直接导入，无需改列名或合并表格。可只选一家，也可两家一起导入。</p>
+  <div class="bill-year"><label for="billYear">账单年份</label><select id="billYear"><option value="">自动识别年份</option></select><span>月份只有 1–12 时，请指定年份。</span></div>
+  <div class="bill-cards">
+   <section class="bill-card ele">
+    <h3>饿了么 <small>淘宝闪购</small></h3>
+    <p>按活动名称识别券型，商品单价 × 商品数量计算 GMV。</p>
+    <label class="bill-file"><span>＋ 选择饿了么 Excel</span><input id="eleBills" type="file" accept=".xlsx,.xls" multiple aria-label="选择饿了么 Excel"></label>
+    <div id="eleList" class="file-list"></div>
+    <details><summary>查看饿了么表头</summary>活动名称、商品单价、商品数量、品牌补贴总额、月。补贴总额为空时，取品牌单品补贴 × 商品数量。</details>
+   </section>
+   <section class="bill-card mt">
+    <h3>美团</h3>
+    <p>按「满」和「减」识别券型，订单金额直接计入 GMV。</p>
+    <label class="bill-file"><span>＋ 选择美团 Excel</span><input id="mtBills" type="file" accept=".xlsx,.xls" multiple aria-label="选择美团 Excel"></label>
+    <div id="mtList" class="file-list"></div>
+    <details><summary>查看美团表头</summary>满、减、订单金额、品牌补贴金额（未税）、月份。券名称仅用于辅助核对。</details>
+   </section>
+  </div>
+  <p class="bill-muted">支持 .xlsx / .xls，可多选分月账单。请勿重复选择相同月份的明细。两平台税前补贴统一乘以 1.06，可选填商家和品类。</p>
+  <div class="bill-privacy">只在本机处理文件。生成后可切回原看板，刷新前请下载 HTML 保留结果。公开网址不会自动更新。</div>
+  <div id="billStatus" role="status" aria-live="polite"></div>
+  <div class="bill-actions"><button id="billCancel" class="btn">取消</button><button id="billBuild" class="btn" disabled>生成看板</button></div>
+ </div>
+</dialog>
 <section class="kpis" id="kpis"><article class="kpi"><div class="kpi-label">GMV 总额 <span>两平台合计</span></div><div class="kpi-value">¥199,897,728</div><div class="kpi-note">账单商品成交金额，逆向按原账单符号冲减</div></article><article class="kpi"><div class="kpi-label">净券成本（含税） <span>原券费 × 1.06</span></div><div class="kpi-value">¥29,920,227</div><div class="kpi-note">原券费统一加计 6% 税费，逆向冲回同步计入</div></article><article class="kpi roi"><div class="kpi-label">整体 ROI <span>GMV ÷ 含税净券成本</span></div><div class="kpi-value">6.68</div><div class="kpi-note">以筛选后的合计金额加权计算</div></article><article class="kpi"><div class="kpi-label">券型数量 <span>门槛-面额</span></div><div class="kpi-value">82</div><div class="kpi-note">同券型跨活动、跨月合并</div></article></section>
 <section class="filter-panel">
   <div class="filter-head"><div class="section-title">分析范围</div><div class="filter-hint">以下筛选同步影响指标、图表与明细</div></div>
@@ -67,12 +147,12 @@
 </section>
 <section class="panel table-panel">
   <div class="table-head"><div class="panel-title">券型明细</div><div id="tableCount" class="table-count"></div><button class="png-btn" data-png="couponTable">↓ 导出 PNG</button></div>
-  <div class="table-wrap"><table id="couponTable"><thead><tr><th data-sort="type">券型 ↕</th><th data-sort="gmv">GMV ↕</th><th data-sort="cost">净券成本（含税） ↕</th><th data-sort="roi">ROI ↕</th><th data-sort="share">GMV 占比 ↕</th></tr></thead><tbody></tbody></table></div>
+  <div class="table-wrap"><table id="couponTable"><thead><tr><th data-sort="type"><button type="button">券型<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="gmv"><button type="button">GMV<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="cost"><button type="button">净券成本（含税）<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="roi"><button type="button">ROI<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="share"><button type="button">GMV 占比<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th></tr></thead><tbody></tbody></table></div>
 </section>
 <details class="method" id="methods"><summary>口径、来源与校验</summary><div class="method-body" id="methodBody"></div></details>
 <div class="footer"><span id="footerLeft"></span><span>公开只读 · 金额单位为元</span></div>
 </div>
-<input id="files" type="file" accept=".xlsx,.xls" multiple hidden>
+
 <div id="toast" class="toast"></div>
 <!--local-libraries-->
 <script>
@@ -95,7 +175,7 @@ function thresholdGroup(type){const n=Number(type.split('-')[0]);if(!Number.isFi
 function platformOk(p){return state.platform==='all'||state.platform===p}
 function baseFiltered(){return RAW.facts.filter(r=>!String(r[2]).includes('未识别')&&platformOk(r[0])&&state.months.has(r[3])&&state.merchants.has(r[1])&&state.categories.has(r[4])&&(state.threshold==='all'||thresholdGroup(r[2])===state.threshold)&&(!state.search||r[2].toLowerCase().includes(state.search.toLowerCase()))&&(!state.type||r[2]===state.type))}
 function rollup(facts=baseFiltered()){
- const total={g:0,c:0},byMonth={},byMonthCoupon={},byCoupon={},byCat={},byMerchant={},byPlatform={};
+ const total={g:0,c:0},byMonth={},byMonthCoupon={},byCoupon={},byCat=Object.create(null),byMerchant=Object.create(null),byPlatform={};
  for(const r of facts){const [p,mh,t,m,cat,gi,ci]=r,g=gi/SCALE,c=ci/SCALE;total.g+=g;total.c+=c;
   const mo=byMonth[m]||(byMonth[m]={g:0,c:0,platform:{}});mo.g+=g;mo.c+=c;mo.platform[p]=(mo.platform[p]||0)+g;
   const monthTypes=byMonthCoupon[m]||(byMonthCoupon[m]={});const mt=monthTypes[t]||(monthTypes[t]={g:0,c:0});mt.g+=g;mt.c+=c;
@@ -108,7 +188,7 @@ function rollup(facts=baseFiltered()){
 }
 function renderKpis(d){$('#kpis').innerHTML=kpiHtml(d,state.platform)}
 function kpiHtml(d,platform){
- const types=Object.keys(d.byCoupon).length, platformLabel=platform==='all'?'两平台合计':platform;
+ const types=Object.keys(d.byCoupon).length, platformLabel=platform==='all'?(RAW.platforms.length===1?RAW.platforms[0]:'两平台合计'):platform;
  return `<article class="kpi"><div class="kpi-label">GMV 总额 <span>${platformLabel}</span></div><div class="kpi-value">${money(d.total.g)}</div><div class="kpi-note">账单商品成交金额，逆向按原账单符号冲减</div></article><article class="kpi"><div class="kpi-label">净券成本（含税） <span>原券费 × 1.06</span></div><div class="kpi-value">${money(d.total.c)}</div><div class="kpi-note">原券费统一加计 6% 税费，逆向冲回同步计入</div></article><article class="kpi roi"><div class="kpi-label">整体 ROI <span>GMV ÷ 含税净券成本</span></div><div class="kpi-value">${roiText(roi(d.total.g,d.total.c))}</div><div class="kpi-note">以筛选后的合计金额加权计算</div></article><article class="kpi"><div class="kpi-label">券型数量 <span>门槛-面额</span></div><div class="kpi-value">${whole.format(types)}</div><div class="kpi-note">同券型跨活动、跨月合并</div></article>`;
 }
 function fmtAxis(v){return Math.abs(v)>=10000&&v%10000===0?whole.format(v/10000)+'万':whole.format(v)}
@@ -117,7 +197,7 @@ async function getExcelSource(){
  const local=$('#xlsxLibrary');
  if(local)return local.textContent;
  if(!excelSource){
-  const response=await fetch(location.protocol==='file:'?'https://zy031029-create.github.io/11122321/excel-v1.js':'./excel-v1.js');
+  const response=await fetch(location.protocol==='file:'?'https://zy031029-create.github.io/11122321/excel-v2.js':'./excel-v2.js');
   if(!response.ok)throw Error('Excel 工具加载失败，请重新选择文件');
   const src=await response.text();
   if(!src.includes('make_xlsx_lib'))throw Error('Excel 工具不可用');
@@ -252,17 +332,45 @@ function renderCharts(d){
   })
  }
  rank('chartCategory',Object.entries(d.byCat).filter(([,v])=>v.g!==0),'#b18b55');
- rank('chartMerchant',Object.entries(d.byMerchant).map(([s,v])=>[MERCHANT_NAME[s]?s+' · '+MERCHANT_NAME[s]:s,v]),'#536b87');
+ rank('chartMerchant',Object.entries(d.byMerchant).map(([s,v])=>[Object.hasOwn(MERCHANT_NAME,s)?s+' · '+MERCHANT_NAME[s]:s,v]),'#536b87');
+}
+const couponCompare=new Intl.Collator('zh-CN',{numeric:true});
+let detailRows=[];
+function sortDetails(){
+ const key=state.sort;
+ detailRows.sort((a,b)=>{
+  const av=a[key],bv=b[key];
+  if(av==null||bv==null)return av==null?(bv==null?0:1):-1;
+  return (key==='type'?couponCompare.compare(av,bv):av-bv)*state.dir
+ });
+ const head=$('#couponTable thead');
+ head.querySelectorAll('th[data-sort]').forEach(th=>{
+  const active=th.dataset.sort===key,dir=state.dir===1;
+  th.setAttribute('aria-sort',active?(dir?'ascending':'descending'):'none');
+  th.querySelector('.sort-arrow').textContent=active?(dir?' ↑':' ↓'):' ↕'
+ });
+}
+function reorderDetails(th){
+ const key=th.dataset.sort;
+ if(state.sort===key)state.dir*=-1;
+ else{state.sort=key;state.dir=key==='type'?1:-1}
+ sortDetails();
+ const body=$('#couponTable tbody');
+ if(detailRows.length){
+  const lookup=new Map([...body.rows].map(el=>[el.dataset.type,el]));
+  body.replaceChildren(...detailRows.map(row=>lookup.get(row.type)));
+ }
+ $('#couponTable').parentElement.scrollTop=0
 }
 function renderTable(d){
- let rows=Object.entries(d.byCoupon).filter(([type])=>!String(type).includes('未识别')).map(([type,x])=>({type,...x,roi:roi(x.g,x.c),share:d.total.g?x.g/d.total.g:0}));
- rows.sort((a,b)=>{let aa=a[state.sort],bb=b[state.sort];if(aa==null)aa=-Infinity;if(bb==null)bb=-Infinity;return (typeof aa==='string'?aa.localeCompare(bb,'zh-CN'):(aa-bb))*state.dir});
+ let rows=Object.entries(d.byCoupon).filter(([type])=>!String(type).includes('未识别')).map(([type,x])=>({type,...x,gmv:x.g,cost:x.c,roi:roi(x.g,x.c),share:d.total.g?x.g/d.total.g:0}));
+ detailRows=rows;sortDetails();
  $('#tableCount').textContent=`${whole.format(rows.length)} 种券型 · 点击行可聚焦`;
  const body=$('#couponTable tbody');
  body.innerHTML=rows.length?rows.map(x=>`<tr class="${state.type===x.type?'selected':''}" data-type="${safe(x.type)}"><td class="type">${safe(x.type)}</td><td>${money(x.g)}</td><td>${money(x.c)}</td><td class="roi ${x.roi!=null&&x.roi<0?'neg':''}">${roiText(x.roi)}</td><td>${Math.round(x.share*100)}%</td></tr>`).join(''):'<tr><td colspan="5" class="no-data">当前筛选下没有数据</td></tr>';
  body.querySelectorAll('tr[data-type]').forEach(tr=>tr.onclick=()=>{if(state.type===tr.dataset.type)return clearCouponFocus();state.type=tr.dataset.type;renderAll()});
 }
-function renderRoiMatrix(d,preview=false){
+function renderRoiMatrix(d,preview=false,reorder=false){
  const view=preview?{months:allSelected(RAW.months),matrixSort:'roi',matrixDir:-1}:state;
  const months=RAW.months.filter(m=>view.months.has(m));
  const entries=Object.entries(d.byCoupon);
@@ -271,12 +379,18 @@ function renderRoiMatrix(d,preview=false){
  const head=preview?{}:$('#roiMatrix thead'),body=preview?{}:$('#roiMatrix tbody');
  head.innerHTML=`<tr><th class="coupon" data-key="type">券型${sortIndicator('type')}</th><th class="money-col" data-key="gmv">所选期 GMV${sortIndicator('gmv')}</th><th class="money-col" data-key="cost">所选期券补贴（含税）${sortIndicator('cost')}</th>${months.map(m=>`<th data-key="month" data-month="${m}">${m}${sortIndicator('month',m)}</th>`).join('')}<th data-key="roi">所选期 ROI${sortIndicator('roi')}</th></tr>`;
  const valueFor=(type,key,month)=>{if(key==='type')return type;if(key==='gmv')return d.byCoupon[type]?.g??null;if(key==='cost')return d.byCoupon[type]?.c??null;if(key==='roi'){const x=d.byCoupon[type];return x?roi(x.g,x.c):null}const x=d.byMonthCoupon[month]?.[type];return x?roi(x.g,x.c):null};
- entries.sort((a,b)=>{const av=valueFor(a[0],view.matrixSort,view.matrixMonth),bv=valueFor(b[0],view.matrixSort,view.matrixMonth);if(av==null)return bv==null?a[0].localeCompare(b[0],'zh-CN'):1;if(bv==null)return -1;return (typeof av==='string'?av.localeCompare(bv,'zh-CN'):av-bv)*view.matrixDir});
+ entries.sort((a,b)=>{const av=valueFor(a[0],view.matrixSort,view.matrixMonth),bv=valueFor(b[0],view.matrixSort,view.matrixMonth);if(av==null)return bv==null?couponCompare.compare(a[0],b[0]):1;if(bv==null)return -1;return (typeof av==='string'?couponCompare.compare(av,bv):av-bv)*view.matrixDir});
+ if(reorder&&body.rows&&entries.length){
+  const byType=new Map([...body.rows].map(row=>[row.cells[0].textContent,row]));
+  body.replaceChildren(...entries.map(([type])=>byType.get(type)));
+  body.closest('.roi-matrix-wrap').scrollTop=0;
+  return
+ }
  body.innerHTML=entries.length?entries.map(([type,full])=>{const cells=months.map(m=>{const x=d.byMonthCoupon[m]?.[type],r=x?roi(x.g,x.c):null;const label=roiText(r),title=x?`${m} · ${type}\nGMV ${money(x.g)} · 含税净券成本 ${money(x.c)}`:`${m} · ${type}\n无数据`;return `<td class="roi-val" title="${safe(title)}"><span class="roi-cell ${roiClass(r)}" ${x?`data-type="${safe(type)}" data-month="${m}"`:''}>${label}</span></td>`}).join('');const overall=roi(full.g,full.c);return `<tr><td class="coupon" title="${safe(type)}">${safe(type)}</td><td class="money-col">${money(full.g)}</td><td class="money-col" title="当前所选月份券补贴（含税）">${money(full.c)}</td>${cells}<td class="roi-val" title="所选期 GMV ${money(full.g)} · 含税净券补贴 ${money(full.c)}"><span class="roi-cell ${roiClass(overall)}" data-type="${safe(type)}">${roiText(overall)}</span></td></tr>`}).join(''):`<tr><td class="no-data" colspan="${months.length+4}">当前筛选下没有可比较的券型</td></tr>`;
  const count=`${whole.format(entries.length)} 种券型 · ${whole.format(months.length)} 个月 · 可点击列标题排序`;
  if(preview)return {head:head.innerHTML,body:body.innerHTML.replace(/ (title|data-type|data-month)="[^"]*"/g,''),count};
  $('#matrixCount').textContent=count;
- head.onclick=e=>{const th=e.target.closest('th[data-key]');if(!th)return;const key=th.dataset.key,month=th.dataset.month??null;if(state.matrixSort===key&&(key!=='month'||state.matrixMonth===month))state.matrixDir*=-1;else state.matrixDir=key==='type'?1:-1;state.matrixSort=key;state.matrixMonth=month;renderRoiMatrix(rollup())};
+ head.onclick=e=>{const th=e.target.closest('th[data-key]');if(!th)return;const key=th.dataset.key,month=th.dataset.month??null;if(state.matrixSort===key&&(key!=='month'||state.matrixMonth===month))state.matrixDir*=-1;else state.matrixDir=key==='type'?1:-1;state.matrixSort=key;state.matrixMonth=month;renderRoiMatrix(d,false,true)};
  body.onclick=e=>{const cell=e.target.closest('.roi-cell[data-type]');if(!cell)return;state.type=cell.dataset.type;if(cell.dataset.month)state.months=new Set([cell.dataset.month]);state.search='';$('#typeSearch').value='';buildFilters();renderAll()};
 }
 function renderDropdown(id,label,items,selected){
@@ -295,40 +409,322 @@ function clearCouponFocus(){
 }
 function renderActive(){const box=$('#activeCoupon');if(state.type){box.classList.add('show');box.innerHTML=`当前聚焦：<b>${safe(state.type)}</b><button aria-label="取消聚焦，返回全年">× 返回全年</button>`;box.querySelector('button').onclick=clearCouponFocus}else{box.classList.remove('show');box.textContent=''}}
 function renderMethods(){const rows=Object.entries(RAW.meta).filter(([k,v])=>v&&typeof v==='object'&&'gmv'in v);const loaded=RAW!==DATA,lineCount=rows.reduce((s,[p,v])=>s+(v.rows||0),0),sourceCount=rows.reduce((s,[p,v])=>s+(v.sourceRows??v.rows??0),0),excludedCount=rows.reduce((s,[p,v])=>s+(v.excludedRows||0),0),excludedGmv=rows.reduce((s,[p,v])=>s+(v.excludedGmv||0),0),excludedCost=rows.reduce((s,[p,v])=>s+(v.excludedCost||0),0);
- $('#methodBody').innerHTML=`<div><b>GMV</b>：饿了么按「商品单价 × 商品数量」；美团按「订单金额」。不使用商品原价。</div><div><b>含税净券成本</b>：饿了么取「品牌补贴总额」，仅空值时以单品补贴 × 数量补齐；美团取「品牌补贴金额（未税）」；两平台所有净券成本统一乘以 1.06（含 6% 税费）。</div><div><b>逆向订单</b>：按账单原符号直接汇总；美团逆向 GMV 为 0，不估算退货 GMV。退货补贴直接冲减成本。</div><div><b>券型</b>：满减按门槛-面额合并跨活动、跨月数据；活动名日期先剔除。无法识别为满减券的明细不参与 ROI 矩阵、图表与汇总。</div><div><b>月份与商户</b>：只按账单月字段；商家编码映射为 ${Object.entries(MERCHANT_NAME).map(([a,b])=>`${a} ${b}`).join('、')}。</div><div><b>纳入分析的合计</b>：${rows.map(([p,v])=>`${p} GMV ${money(v.gmv)} / 含税净券成本 ${money(v.cost)} / ROI ${roiText(roi(v.gmv,v.cost))}`).join('；')}。</div><div><b>数据行数</b>：纳入分析 ${whole.format(lineCount)} 行；原始账单 ${whole.format(sourceCount)} 行；未识别券已剔除 ${whole.format(excludedCount)} 行（GMV ${money(excludedGmv)}，含税净券成本 ${money(excludedCost)}）。行数是账单明细条数，不是订单数。</div>${loaded?'<div><b>提示</b>：当前数据由本次导入文件生成，点击「取消预览」返回页面内置数据。</div>':''}`;
+ $('#methodBody').innerHTML=`<div><b>GMV</b>：饿了么按「商品单价 × 商品数量」；美团按「订单金额」。不使用商品原价。</div><div><b>含税净券成本</b>：饿了么取「品牌补贴总额」，仅空值时以单品补贴 × 数量补齐；美团取「品牌补贴金额（未税）」；两平台所有净券成本统一乘以 1.06（含 6% 税费）。</div><div><b>逆向订单</b>：按账单原符号直接汇总；美团逆向 GMV 按订单金额列计算。退货补贴直接冲减成本。</div><div><b>券型</b>：满减按门槛-面额合并跨活动、跨月数据；活动名日期先剔除。无法识别为满减券的明细不参与 ROI 矩阵、图表与汇总。</div><div><b>月份与商户</b>：按账单月字段，只有月份时使用导入所选年份；商家编码映射为 ${Object.entries(MERCHANT_NAME).map(([a,b])=>`${a} ${b}`).join('、')}。</div><div><b>纳入分析的合计</b>：${rows.map(([p,v])=>`${p} GMV ${money(v.gmv)} / 含税净券成本 ${money(v.cost)} / ROI ${roiText(roi(v.gmv,v.cost))}`).join('；')}。</div><div><b>数据行数</b>：纳入分析 ${whole.format(lineCount)} 行；原始账单 ${whole.format(sourceCount)} 行；未识别券已剔除 ${whole.format(excludedCount)} 行（GMV ${money(excludedGmv)}，含税净券成本 ${money(excludedCost)}）。行数是账单明细条数，不是订单数。</div>${loaded?'<div><b>提示</b>：当前数据由本次导入文件生成，在顶部可切换回原看板。</div>':''}`;
  $('#footerLeft').textContent=`券型-月份-商户-品类汇总 ${whole.format(RAW.meta.facts||RAW.facts.length)} 组 · 已剔除 ${whole.format(excludedCount)} 行未识别券 · 金额按账单精度累计 · ${RAW.months[0]} 至 ${RAW.months[RAW.months.length-1]}`;
  $('#subtitle').textContent=`${RAW.months[0]} 至 ${RAW.months[RAW.months.length-1]}｜${RAW.platforms.join(' × ')}｜各券每月 ROI 横向对比`;
  $('#sourcePill').textContent=`纳入分析 ${whole.format(lineCount)} 行 · 已剔除 ${whole.format(excludedCount)} 行未识别券`;
 }
 function renderAll(){
- const edit=location.hash==='#manage'||!!$('#xlsxLibrary');
- $('#adminHelp').hidden=$('#uploadBtn').hidden=$('#downloadHtml').hidden=!edit;
- $('#restoreBtn').hidden=!edit||RAW===DATA;
+ renderSource();
 const d=rollup();renderKpis(d);renderRoiMatrix(d);renderTable(d);renderActive();renderMethods();renderCharts(d)}
-function init(){buildFilters();renderAll();document.querySelectorAll('#platforms button').forEach(b=>b.onclick=()=>{state.platform=b.dataset.p;document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});$('#threshold').onchange=e=>{state.threshold=e.target.value;renderAll()};$('#typeSearch').oninput=e=>{state.search=e.target.value.trim();renderAll()};$('#resetFilters').onclick=()=>{state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;$('#threshold').value='all';$('#typeSearch').value='';buildFilters();renderAll()};$('#couponTable thead').onclick=e=>{const th=e.target.closest('th[data-sort]');if(!th)return;const key=th.dataset.sort;if(state.sort===key)state.dir*=-1;else{state.sort=key;state.dir=key==='type'?1:-1}renderTable(rollup())};window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));$('#uploadBtn').onclick=()=>$('#files').click();$('#restoreBtn').onclick=()=>{RAW=DATA;state.platform='all';state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;state.matrixSort='roi';state.matrixMonth=null;state.matrixDir=-1;$('#threshold').value='all';$('#typeSearch').value='';$('#files').value='';document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x.dataset.p==='all'));buildFilters();renderAll();toast('已恢复页面内置的已核对数据')};$('#files').onchange=e=>{if(e.target.files.length)importFiles([...e.target.files])};
+function init(){buildFilters();renderAll();document.querySelectorAll('#platforms button').forEach(b=>b.onclick=()=>{state.platform=b.dataset.p;document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});$('#threshold').onchange=e=>{state.threshold=e.target.value;renderAll()};let inputTimer;$('#typeSearch').oninput=e=>{state.search=e.target.value.trim();clearTimeout(inputTimer);inputTimer=setTimeout(renderAll,120)};$('#resetFilters').onclick=()=>{state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;$('#threshold').value='all';$('#typeSearch').value='';buildFilters();renderAll()};$('#couponTable thead').onclick=e=>{const th=e.target.closest('th[data-sort]');if(th)reorderDetails(th)};
+ let frame=0;
+ window.addEventListener('resize',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;Object.values(charts).forEach(c=>c.resize())})});
+ setupImport();
 }
 function toast(text,persistent=false){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(t._timer);if(!persistent)t._timer=setTimeout(()=>t.classList.remove('show'),5000)}
 function uploadWorkerMain(){
  const SCALE=1000000;
- const num=v=>{if(v==null||String(v).trim()==='')return 0;const n=Number(String(v).replace(/,/g,''));return Number.isFinite(n)?n:0};
  const nonblank=v=>v!=null&&String(v).trim()!=='';
- const normMonth=v=>{const s=String(v??'').trim();if(/^\d{4}$/.test(s))return '20'+s.slice(0,2)+'-'+s.slice(2);if(/^\d{6}$/.test(s))return s.slice(0,4)+'-'+s.slice(4);return s};
- const unknown=name=>'未识别｜'+(String(name||'').trim()||'活动名称为空');
  function parseCoupon(name){let s=String(name||'');const dates=[/\d{1,2}\.\d{1,2}\s*[-–—~～至]\s*\d{1,2}\.\d{1,2}/g,/\d{4}\s*[-–—~～至]\s*\d{4}/g,/\d{1,2}\s*[-–—~～]\s*\d{1,2}\s*号/g,/\d{1,2}月\d{1,2}日\s*[-至~～]\s*\d{1,2}(?:月)?\d{1,2}日/g];dates.forEach(r=>s=s.replace(r,' '));const re=/(?:满\s*)?(\d+(?:\.\d+)?)\s*(?:元)?\s*(?:[-—–减])\s*(?:减\s*)?(\d+(?:\.\d+)?)/g;let m;while((m=re.exec(s))){const a=+m[1],b=+m[2];if(a>=5&&b<a)return `${a}-${b}`}return null}
  function makeAgg(){return {map:new Map(),rows:0,sourceRows:0,excludedRows:0,rowCount:{'饿了么':0,'美团':0},sourceRowCount:{'饿了么':0,'美团':0},excludedRowCount:{'饿了么':0,'美团':0},reverse:{'饿了么':0,'美团':0},totals:{'饿了么':{g:0,c:0},'美团':{g:0,c:0}},sourceTotals:{'饿了么':{g:0,c:0},'美团':{g:0,c:0}},excludedTotals:{'饿了么':{g:0,c:0},'美团':{g:0,c:0}},sourceCostBeforeTax:{'饿了么':0,'美团':0},excludedCostBeforeTax:{'饿了么':0,'美团':0},found:new Set()}}
  function recordSource(a,p,g,c,isExcluded){const gi=Math.round(g*SCALE),ci=Math.round(c*SCALE),taxCi=Math.round(c*1.06*SCALE);a.sourceRows++;a.sourceRowCount[p]++;a.sourceTotals[p].g+=gi;a.sourceTotals[p].c+=taxCi;a.sourceCostBeforeTax[p]+=ci;if(isExcluded){a.excludedRows++;a.excludedRowCount[p]++;a.excludedTotals[p].g+=gi;a.excludedTotals[p].c+=taxCi;a.excludedCostBeforeTax[p]+=ci}}
  function push(a,p,mh,t,m,cat,g,c){m=m||'未注明月份';mh=String(mh||'').trim()||'其他';cat=String(cat||'').trim()||'未分类';const key=JSON.stringify([p,mh,t,m,cat]);let v=a.map.get(key);if(!v){v={p,mh,t,m,cat,g:0,c:0,n:0};a.map.set(key,v)}const gi=Math.round(g*SCALE),ci=Math.round(c*SCALE);v.g+=gi;v.c+=ci;v.n++;a.rows++;a.rowCount[p]++;a.totals[p].g+=gi;a.totals[p].c+=ci}
- function colName(n){let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
- function aggregate(wb,fileName,a){let found=false;for(const sheetName of wb.SheetNames){const ws=wb.Sheets[sheetName];if(!ws||!ws['!ref'])continue;const range=XLSX.utils.decode_range(ws['!ref']),cols=Array.from({length:range.e.c+1},(_,i)=>colName(i)),ix={};for(let c=range.s.c;c<=range.e.c;c++){const cell=ws[cols[c]+(range.s.r+1)];const h=String(cell?.v??'').trim();if(h&&ix[h]===undefined)ix[h]=c}const get=(r,key)=>{const c=ix[key];if(c===undefined)return null;return ws[cols[c]+(r+1)]?.v??null};
-  if(ix['活动ID']!==undefined&&ix['商品单价']!==undefined){found=true;a.found.add('饿了么');let scanned=0;for(let r=range.s.r+1;r<=range.e.r;r++){const name=String(get(r,'活动名称')??''),rawId=get(r,'活动ID'),rawPrice=get(r,'商品单价'),rawQty=get(r,'商品数量'),rawTotal=get(r,'品牌补贴总额'),rawUnit=get(r,'品牌单品补贴'),rawMonth=get(r,'月'),rawCat=get(r,'品类'),rawMerchant=get(r,'商家'),rawOrderType=get(r,'订单类型');if([rawId,rawPrice,rawQty,rawTotal,rawUnit,rawMonth].every(v=>!nonblank(v)))continue;const parsed=parseCoupon(name),coupon=parsed||unknown(name),rev=String(rawOrderType??'').trim()==='逆向',q=num(rawQty),g=num(rawPrice)*q,c0=nonblank(rawTotal)?num(rawTotal):num(rawUnit)*q,c=c0*1.06;if(rev)a.reverse['饿了么']++;recordSource(a,'饿了么',g,c0,!parsed);if(parsed)push(a,'饿了么',rawMerchant,coupon,normMonth(rawMonth),rawCat,g,c);scanned++;if(scanned%100000===0)self.postMessage({type:'progress',text:`${fileName}：已整理 ${scanned.toLocaleString()} 行`})}}
-  else if(ix['券名称']!==undefined&&ix['订单金额']!==undefined&&ix['品牌补贴金额(未税)']!==undefined){found=true;a.found.add('美团');let scanned=0;for(let r=range.s.r+1;r<=range.e.r;r++){const name=String(get(r,'券名称')??'未知券'),rawThreshold=get(r,'满'),rawFace=get(r,'减'),rawAmount=get(r,'订单金额'),rawCost=get(r,'品牌补贴金额(未税)'),rawMonth=get(r,'月份'),rawMerchant=get(r,'商家'),rawCat=get(r,'品类'),rawSettle=get(r,'结算类型');if([rawThreshold,rawFace,rawAmount,rawCost,rawMonth].every(v=>!nonblank(v))&&!nonblank(get(r,'券名称')))continue;const th=num(rawThreshold),face=num(rawFace),parsed=nonblank(rawThreshold)&&nonblank(rawFace)&&th>=5&&face<th,coupon=parsed?`${th}-${face}`:unknown(name),rev=String(rawSettle??'').trim()==='逆向',g=num(rawAmount),c0=num(rawCost),c=c0*1.06;if(rev)a.reverse['美团']++;recordSource(a,'美团',g,c0,!parsed);if(parsed)push(a,'美团',rawMerchant,coupon,normMonth(rawMonth),rawCat,g,c);scanned++;if(scanned%100000===0)self.postMessage({type:'progress',text:`${fileName}：已整理 ${scanned.toLocaleString()} 行`})}}
- }return found}
- self.onmessage=async event=>{try{const a=makeAgg(),bad=[];for(const file of event.data.files){self.postMessage({type:'progress',text:`正在解析 ${file.name}，大账单会在后台处理`});try{const wb=XLSX.read(file.buffer,{type:'array',raw:true,cellStyles:false,cellNF:false,cellFormula:false});if(!aggregate(wb,file.name,a))bad.push(file.name+'（未找到账单明细）')}catch(err){bad.push(file.name+'（'+(err?.message||'读取失败')+'）')}}if(!a.rows)throw new Error('没有读取到可识别的账单明细');const facts=[...a.map.values()].map(x=>[x.p,x.mh,x.t,x.m,x.cat,x.g,x.c,x.n]),platforms=[...new Set(facts.map(r=>r[0]))].sort(),months=[...new Set(facts.map(r=>r[3]))].sort(),merchants=[...new Set(facts.map(r=>r[1]))].sort(),categories=[...new Set(facts.map(r=>r[4]))].sort(),makeMeta=p=>({rows:a.rowCount[p],sourceRows:a.sourceRowCount[p],excludedRows:a.excludedRowCount[p],reverse:a.reverse[p],gmv:a.totals[p].g/SCALE,cost:a.totals[p].c/SCALE,sourceGmv:a.sourceTotals[p].g/SCALE,sourceCost:a.sourceTotals[p].c/SCALE,sourceCostBeforeTax:a.sourceCostBeforeTax[p]/SCALE,excludedGmv:a.excludedTotals[p].g/SCALE,excludedCost:a.excludedTotals[p].c/SCALE,excludedCostBeforeTax:a.excludedCostBeforeTax[p]/SCALE}),meta={facts:facts.length,'饿了么':makeMeta('饿了么'),'美团':makeMeta('美团')};if(!a.found.has('饿了么'))delete meta['饿了么'];if(!a.found.has('美团'))delete meta['美团'];self.postMessage({type:'done',data:{platforms,months,merchants,categories,facts,meta},bad,rows:a.rows,sourceRows:a.sourceRows,excludedRows:a.excludedRows})}catch(err){self.postMessage({type:'error',message:err?.message||'导入失败'})}};
+ const E='饿了么',M='美团',clean=v=>String(v??'').normalize('NFKC').trim();
+ const numeric=v=>{const s=clean(v).replace(/[,¥￥\s]/g,'');return s!==''&&Number.isFinite(+s)?+s:null};
+ function month(value,year,epoch){
+  const s=clean(value).replace(/\s+/g,'');
+  let y,m,match;
+  if(/^\d{4}$/.test(s)){y=2000+Number(s.slice(0,2));m=+s.slice(2)}
+  else if(/^\d{6}$/.test(s)){y=+s.slice(0,4);m=+s.slice(4)}
+  else if(/^\d{8}$/.test(s)){y=+s.slice(0,4);m=+s.slice(4,6)}
+  else if(match=s.match(/^(\d{4}|\d{2})[-年/.](\d{1,2})(?:月|[-/.])?(?:\d{1,2}日?)?(?:T.*)?$/)){y=+match[1]+(match[1].length===2?2000:0);m=+match[2]}
+  else if(/^\d{5}(?:\.\d+)?$/.test(s)){const date=new Date((Math.floor(+s)-(epoch?24107:25569))*86400000);y=date.getUTCFullYear();m=date.getUTCMonth()+1}
+  else if(/^\d{1,2}月?$/.test(s)){y=Number(year);m=parseInt(s,10);if(!y)throw Error('月份没有年份，请在导入窗口指定账单年份')}
+  if(!(y>=2000&&y<=2099&&m>=1&&m<=12))throw Error('月份为空或格式有误，请检查账单月份');
+  if(year&&Number(year)!==y)throw Error('账单包含 '+y+' 年，与所选 '+year+' 年不符，请检查年份');
+  return y+'-'+String(m).padStart(2,'0')
+ }
+ const aliases={
+  month:['月','月份','账单月','账单月份','结算月份','年月'],merchant:['商家','商家编码','商户编码','商户'],cat:['品类','商品品类','产品品类'],
+  activity:['活动名称','营销活动名称'],price:['商品单价','商品单价(元)'],qty:['商品数量','商品件数'],sub:['品牌补贴总额','品牌补贴总额(元)'],unit:['品牌单品补贴','品牌单品补贴(元)','单品品牌补贴'],kind:['订单类型','业务类型'],
+  title:['券名称','优惠券名称'],threshold:['满','满额','满(元)','使用门槛','满减门槛'],face:['减','减额','减(元)','券面额','优惠券面额'],amount:['订单金额','订单金额(元)'],cost:['品牌补贴金额(未税)','品牌补贴金额(不含税)','品牌补贴金额(未税)(元)','品牌补贴金额(未税,元)','品牌补贴金额未税','未税品牌补贴金额'],settle:['结算类型','结算方向']
+ };
+ const normalize=v=>clean(v).replace(/\s/g,'').toLowerCase();
+ function header(row){
+  const labels=new Map(),ix={};
+  for(const col in row){const key=normalize(row[col]);if(key&&!labels.has(key))labels.set(key,col)}
+  for(const [key,names] of Object.entries(aliases)){
+   const name=names.find(n=>labels.has(n));if(name)ix[key]=labels.get(name)
+  }
+  const score=keys=>keys.filter(k=>k in ix).length;
+  const e=score(['activity','price','qty','sub','unit']),m=score(['amount','threshold','face','title','cost']);
+  if(Math.max(e,m)<2)return null;
+  const platform=e>m?E:M;
+  const required=platform===E?['activity','price','qty','month']:['threshold','face','amount','cost','month'];
+  const missing=required.filter(k=>!(k in ix)).map(k=>aliases[k][0]);
+  if(platform===E&&!ix.sub&&!ix.unit)missing.push('品牌补贴总额或品牌单品补贴');
+  return {ix,platform,missing,score:Math.max(e,m)}
+ }
+ const notice=text=>self.postMessage({type:'progress',text});
+ const unescapeXml=s=>s.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi,(_,k)=>k[0]==='#'?String.fromCodePoint(k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1))):({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'})[k]);
+ function stringXml(xml){let s='';for(const t of xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g))s+=t[1];return unescapeXml(s)}
+ async function workbook(file){
+  const view=async(start,n)=>new DataView(await file.slice(start,start+n).arrayBuffer());
+  const tail=await view(Math.max(0,file.size-65557),65557);
+  let i=tail.byteLength-22;
+  while(i>=0&&tail.getUint32(i,true)!==0x06054b50)i--;
+  if(i<0)throw Error('文件损坏、加密或格式不符，请另存为 .xlsx');
+  const size=tail.getUint32(i+12,true),offset=tail.getUint32(i+16,true);
+  if(size>32*1024*1024||size+offset>file.size)throw Error('暂不支持此工作簿，请分月导入');
+  const dir=await view(offset,size),files=new Map(),decoder=new TextDecoder();
+  for(let p=0;p<size;){
+   if(dir.getUint32(p,true)!==0x02014b50)throw Error('无法读取 Excel 目录');
+   const n=dir.getUint16(p+28,true),path=decoder.decode(new Uint8Array(dir.buffer,p+46,n));
+   files.set(path,{start:dir.getUint32(p+42,true),len:dir.getUint32(p+20,true),method:dir.getUint16(p+10,true),crc:dir.getUint32(p+16,true)});
+   p+=46+n+dir.getUint16(p+30,true)+dir.getUint16(p+32,true)
+  }
+  async function stream(path){
+   const ent=files.get(path);if(!ent)throw Error('工作表不完整，请重新保存 Excel');
+   const local=await view(ent.start,30),pos=ent.start+30+local.getUint16(26,true)+local.getUint16(28,true);
+   let input=file.slice(pos,pos+ent.len).stream();
+   if(ent.method===8)input=input.pipeThrough(new DecompressionStream('deflate-raw'));
+   else if(ent.method!==0)throw Error('不支持的压缩格式，请另存为 .xlsx');
+   return input
+  }
+  async function chunks(path,tag,fn){
+   const reader=(await stream(path)).getReader(),utf=new TextDecoder(),finish='</'+tag+'>';
+   let block='',start=0;
+   try{
+    for(;;){
+     const {value,done}=await reader.read();if(done)break;
+     block+=utf.decode(value,{stream:true});
+     let end;
+     while((end=block.indexOf(finish,start))!==-1){
+      if(fn(block.slice(start,end))===false)return;
+      start=end+finish.length
+     }
+     block=block.slice(start);start=0;
+     if(block.length>32*1024*1024)throw Error('工作表单行过大，请按月拆分后重试')
+    }
+    if(new RegExp('<'+tag+'(?:\\s|>)[^>]*(?<!/)>').test(block))throw Error('工作表内容不完整')
+   }finally{await reader.cancel().catch(()=>{})}
+  }
+  const book=await new Response(await stream('xl/workbook.xml')).text();
+  const rels=await new Response(await stream('xl/_rels/workbook.xml.rels')).text();
+  const attr=(s,k)=>unescapeXml(s.match(new RegExp('\\s'+k+'="([^"]*)"'))?.[1]||'');
+  const links=new Map([...rels.matchAll(/<Relationship\s[^>]+>/g)].map(([s])=>[attr(s,'Id'),attr(s,'Target').replace(/^\/?(xl\/)?/,'xl/')]));
+  const sheets=[...book.matchAll(/<sheet\s[^>]+>/g)].map(([s])=>({name:attr(s,'name'),path:links.get(attr(s,'r:id'))})).filter(s=>s.path?.includes('/worksheets/'));
+  if(!sheets.length)throw Error('未找到工作表，请另存为标准 .xlsx');
+  const strings=[];
+  if(files.has('xl/sharedStrings.xml'))await chunks('xl/sharedStrings.xml','si',s=>{strings.push(stringXml(s))});
+  const fingerprint=[...files].filter(([k])=>/^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(k)).map(([k,v])=>k+v.crc).sort().join('|');
+  const epoch=/date1904="(?:1|true)"/.test(book);
+  return {epoch,fingerprint,sheets,read:async(sheet,consume)=>{
+   let count=0;
+   await chunks(sheet.path,'row',xml=>{
+    const row=Object.create(null),number=Number(xml.match(/<row\b[^>]*?\br="(\d+)"/)?.[1])||count+1;
+    count++;
+    for(const m of xml.matchAll(/<c\s+([^>]*?\br="([A-Z]+)\d+"[^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){
+     if(!m[3]||consume.cols&&!consume.cols.has(m[2]))continue;
+     const v=m[3].match(/<v(?:\s[^>]*)?>([^<]*)<\/v>/)?.[1];
+     if(m[1].includes('t="inlineStr"'))row[m[2]]=stringXml(m[3]);
+     else if(v!=null&&v!=='')row[m[2]]=m[1].includes('t="s"')?strings[+v]:v.includes('&')?unescapeXml(v):v;
+     else if(consume.cols&&/<f[ >]/.test(m[3]))throw Error(sheet.name+' 第 '+number+' 行公式没有结果，请用 Excel 重算并保存')
+    }
+    return consume(row,number)
+   })
+  }}
+ }
+ async function legacy(file){
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array',raw:true,dense:true,cellFormula:false,cellText:false});
+  return {epoch:wb.Workbook?.WBProps?.date1904,sheets:wb.SheetNames.map(name=>({name})),read(sheet,consume){
+   const ws=wb.Sheets[sheet.name];if(!ws?.['!ref'])return;
+   for(let r=0;r<(ws["!data"]||ws).length;r++){
+    if(!(ws["!data"]||ws)[r])continue;
+    const row={};(ws["!data"]||ws)[r].forEach((c,i)=>{if(c)row['C'+i]=c.v});
+    if(consume(row,r+1)===false)break
+   }
+  }}
+ }
+ async function aggregate(wb,file,a,year){
+  let best=null,found=0,seen=0;
+  const coupons=new Map(),months=new Map();
+  const p=file.platform,ele=p===E;
+  for(const sheet of wb.sheets){
+   let ix,attempts=0,detailRows=0;
+   function consume(row,number){
+    if(!ix){
+     const candidate=header(row);
+     if(candidate&&(!best||candidate.score>best.score))best=candidate;
+     if(!candidate||candidate.missing.length)return ++attempts<40;
+     if(candidate.platform!==p)throw Error('检测到'+candidate.platform+'表头，请放到'+candidate.platform+'入口');
+     ix=candidate.ix;consume.cols=new Set(Object.values(ix));found++;
+     return
+    }
+    const get=k=>row[ix[k]],name=get(ele?'activity':'title');
+    if(!Object.keys(row).length||headerRepeat(name))return;
+    if(['合计','小计','总计'].includes(clean(name))&&!get('month'))return;
+    if(!(ele?['price','qty','sub','unit','activity']:['threshold','face','title','amount','cost']).some(k=>nonblank(get(k))))return;
+    const error=s=>{throw Error(sheet.name+' 第 '+number+' 行，'+s)};
+    const required=k=>{const n=numeric(get(k));if(n==null)error(aliases[k][0]+'为空或非数字');return n};
+    let g,c0,t=null;
+    const raw=get('month');
+    if(!months.has(raw)){try{months.set(raw,month(raw,year,wb.epoch))}catch(e){error(e.message)}}
+    const m=months.get(raw);
+    if(ele){
+     const q=required('qty');g=required('price')*q;
+     c0=nonblank(get('sub'))?required('sub'):required('unit')*q;
+     if(!coupons.has(name))coupons.set(name,parseCoupon(clean(name)));
+     t=coupons.get(name)
+    }else{
+     g=required('amount');c0=required('cost');
+     const th=numeric(get('threshold')),face=numeric(get('face'));
+     if(th!=null&&face!=null&&th>=5&&face>=0&&face<th)t=th+'-'+face
+    }
+    if(clean(get(ele?'kind':'settle'))==='逆向')a.reverse[p]++;
+    recordSource(a,p,g,c0,!t);
+    if(t)push(a,p,get('merchant'),t,m,get('cat'),g,c0*1.06);
+    detailRows++;seen++;
+    if(seen%50000===0)notice(p+' · '+file.name+' 已核对 '+seen.toLocaleString('zh-CN')+' 行');
+   }
+   function headerRepeat(name){return name===(ele?'活动名称':'券名称')}
+   await wb.read(sheet,consume)
+  }
+  if(!found)throw Error(best?.platform&&best.platform!==p?'检测到'+best.platform+'格式，请检查上传入口':best?'缺少关键列「'+best.missing.join('、')+'」':'前 40 行未找到'+p+'明细表头，请核对文件');
+  if(!seen)throw Error('没有可读取的明细行');
+  a.found.add(p)
+ }
+ self.onmessage=async event=>{
+  const a=makeAgg(),bad=[],fingerprints=new Set();
+  try{
+   for(const file of event.data.files){
+    notice('正在读取'+file.platform+' · '+file.name);
+    try{
+     const wb=file.legacy?await legacy(file.blob):await workbook(file.blob);
+     if(wb.fingerprint&&fingerprints.has(wb.fingerprint))throw Error('已选择相同账单，请去掉重复文件');
+     if(wb.fingerprint)fingerprints.add(wb.fingerprint);
+     const before=a.rows;
+     await aggregate(wb,file,a,event.data.year);
+     if(a.rows===before)throw Error('没有可识别的满减券，请检查活动名称或满减列')
+    }catch(e){throw Error(file.name+' · '+e.message)}
+   }
+if(!a.rows)throw new Error('没有读取到可识别的账单明细');const facts=[...a.map.values()].map(x=>[x.p,x.mh,x.t,x.m,x.cat,x.g,x.c,x.n]),platforms=[...new Set(facts.map(r=>r[0]))].sort(),months=[...new Set(facts.map(r=>r[3]))].sort(),merchants=[...new Set(facts.map(r=>r[1]))].sort(),categories=[...new Set(facts.map(r=>r[4]))].sort(),makeMeta=p=>({rows:a.rowCount[p],sourceRows:a.sourceRowCount[p],excludedRows:a.excludedRowCount[p],reverse:a.reverse[p],gmv:a.totals[p].g/SCALE,cost:a.totals[p].c/SCALE,sourceGmv:a.sourceTotals[p].g/SCALE,sourceCost:a.sourceTotals[p].c/SCALE,sourceCostBeforeTax:a.sourceCostBeforeTax[p]/SCALE,excludedGmv:a.excludedTotals[p].g/SCALE,excludedCost:a.excludedTotals[p].c/SCALE,excludedCostBeforeTax:a.excludedCostBeforeTax[p]/SCALE}),meta={facts:facts.length,'饿了么':makeMeta('饿了么'),'美团':makeMeta('美团')};if(!a.found.has('饿了么'))delete meta['饿了么'];if(!a.found.has('美团'))delete meta['美团'];self.postMessage({type:'done',data:{platforms,months,merchants,categories,facts,meta},bad,rows:a.rows,sourceRows:a.sourceRows,excludedRows:a.excludedRows})}catch(err){self.postMessage({type:'error',message:err?.message||'导入失败'})}};
  self.postMessage({type:'ready'});
 }
-function finishWorker(runtime){if(!runtime||runtime.closed)return;runtime.closed=true;runtime.worker.terminate();URL.revokeObjectURL(runtime.url);$('#app').classList.remove('busy');$('#files').value=''}
-function applyImported(result){if(result.bad.length)return toast('部分文件读取失败，请重新导入完整账单');RAW=result.data;state.platform='all';state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;state.matrixSort='roi';state.matrixMonth=null;state.matrixDir=-1;$('#threshold').value='all';$('#typeSearch').value='';document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x.dataset.p==='all'));buildFilters();renderAll();const metaRows=Object.entries(RAW.meta).filter(([p,x])=>x&&typeof x==='object'&&'gmv'in x),total=metaRows.reduce((s,[p,x])=>s+x.gmv,0),netCost=metaRows.reduce((s,[p,x])=>s+x.cost,0),excluded=metaRows.reduce((s,[p,x])=>s+(x.excludedRows||0),0);toast(`纳入 ROI ${whole.format(result.rows)} 行，GMV ${money(total)}，含税净券成本 ${money(netCost)}；已剔除未识别券 ${whole.format(excluded)} 行${result.bad.length?'；无法解析文件：'+result.bad.join('、'):''}。预览尚未发布。`)}
-async function importFiles(files){const app=$('#app');app.classList.add('busy');toast('正在启动后台解析…',true);let runtime;try{const lib=await getExcelSource(),blob=new Blob([lib,'\n(',uploadWorkerMain.toString(),')();'],{type:'text/javascript'}),url=URL.createObjectURL(blob),worker=new Worker(url);runtime={worker,url,closed:false,ready:false,resolve:null,reject:null};const ready=new Promise((resolve,reject)=>{runtime.resolve=resolve;runtime.reject=reject;runtime.timer=setTimeout(()=>reject(new Error('后台解析器启动超时')),12000)});worker.onmessage=e=>{const msg=e.data||{};if(msg.type==='ready'&&!runtime.ready){runtime.ready=true;clearTimeout(runtime.timer);runtime.resolve();return}if(msg.type==='progress'){toast(msg.text,true);return}if(msg.type==='done'){try{applyImported(msg);finishWorker(runtime)}catch(err){finishWorker(runtime);toast('导入后展示失败：'+err.message)}return}if(msg.type==='error'){finishWorker(runtime);toast('导入失败：'+msg.message);return}};worker.onerror=e=>{const msg=e.message||'后台解析器异常退出';if(!runtime.ready)runtime.reject(new Error(msg));else{finishWorker(runtime);toast('Excel 解析中断：文件可能过大或格式异常，请尝试逐个导入。')}};await ready;const bundled=[];for(let i=0;i<files.length;i++){toast(`正在读取文件 ${i+1}/${files.length}：${files[i].name}`,true);bundled.push({name:files[i].name,buffer:await files[i].arrayBuffer()})}worker.postMessage({files:bundled},bundled.map(x=>x.buffer))}catch(err){finishWorker(runtime);toast('无法启动 Excel 后台解析：'+err.message)}}
+let imported=null,job=null;
+const buckets={ele:[],mt:[]};
+const billNames={ele:'饿了么',mt:'美团'};
+function datasetLabel(d){
+ const first=d.months[0].slice(0,4),last=d.months.at(-1).slice(0,4);
+ return (first===last?first:first+'–'+last)+' 年'
+}
+function showDataset(d){
+ RAW=d;
+ Object.assign(state,{platform:'all',months:allSelected(d.months),merchants:allSelected(d.merchants),categories:allSelected(d.categories),threshold:'all',search:'',type:null,matrixSort:'roi',matrixMonth:null,matrixDir:-1});
+ $('#threshold').value='all';$('#typeSearch').value='';
+ document.querySelectorAll('#platforms button').forEach(b=>b.classList.toggle('on',b.dataset.p==='all'));
+ buildFilters();renderAll()
+}
+function renderSource(){
+ const custom=RAW!==DATA,edit=location.hash==='#manage'||!!$('#xlsxLibrary');
+ $('#adminHelp').hidden=!edit;
+ $('#downloadHtml').hidden=!edit&&!custom;
+ $('#downloadHtml').textContent=edit?'保存公开版':'下载看板 HTML';
+ $('#dataSwitch').hidden=!imported;
+ document.querySelectorAll('#platforms button').forEach(b=>{b.disabled=b.dataset.p!=='all'&&!RAW.platforms.includes(b.dataset.p)});
+ if(!imported)return;
+ $('#showBuiltIn').textContent=datasetLabel(DATA)+' · 原看板';
+ $('#showImport').textContent=datasetLabel(imported)+' · 本次导入';
+ $('#showBuiltIn').setAttribute('aria-pressed',String(!custom));$('#showImport').setAttribute('aria-pressed',String(custom));
+ $('#dataHint').textContent=custom?RAW.platforms.map(p=>p+' '+whole.format(RAW.meta[p].rows)+' 行').join(' / ')+' · 仅本机预览，刷新前请下载保存':'正在查看原看板，点击「本次导入」可切回。'
+}
+function billStatus(text='',error=false){
+ const el=$('#billStatus');el.textContent=text;el.className=error?'error':''
+}
+function selectedBills(){return Object.keys(buckets).flatMap(k=>buckets[k].map(blob=>({name:blob.name,platform:billNames[k],blob})))}
+function refreshFiles(){
+ for(const k of Object.keys(buckets)){
+  $('#'+k+'Bills').disabled=!!job;
+  const list=$('#'+k+'List');list.replaceChildren();
+  buckets[k].forEach((file,i)=>{
+   const row=document.createElement('div'),name=document.createElement('span'),del=document.createElement('button');
+   name.textContent=file.name;del.textContent='×';del.disabled=!!job;del.setAttribute('aria-label','移除 '+file.name);
+   del.onclick=()=>{buckets[k].splice(i,1);refreshFiles();billStatus()};
+   row.append(name,del);list.append(row)
+  })
+ }
+ $('#billYear').disabled=!!job;
+ $('#billBuild').disabled=!!job||!selectedBills().length;
+ $('#billBuild').textContent=job?'正在生成…':'生成看板';
+ $('#billCancel').textContent=job?'停止导入':'取消'
+}
+function stopReading(){
+ if(job){job.worker?.terminate();if(job.url)URL.revokeObjectURL(job.url);job=null}
+ refreshFiles()
+}
+function setupImport(){
+ const dlg=$('#billDialog'),years=$('#billYear');
+ for(let y=Math.max(2026,new Date().getFullYear())+1;y>=2000;y--){
+  const option=document.createElement('option');option.value=String(y);option.textContent=y+' 年';years.append(option)
+ }
+ $('#uploadBtn').onclick=()=>{
+  refreshFiles();billStatus(imported?'再次生成会替换上次导入的预览，请先下载需保留的看板。':'');
+  dlg.showModal()
+ };
+ $('#showBuiltIn').onclick=()=>showDataset(DATA);
+ $('#showImport').onclick=()=>{if(imported)showDataset(imported)};
+ $('#billClose').onclick=()=>{stopReading();dlg.close()};
+ $('#billCancel').onclick=()=>{if(!job)return dlg.close();stopReading();billStatus('已停止导入，原看板未变更。')};
+ dlg.oncancel=()=>stopReading();
+ years.onchange=()=>billStatus();
+ for(const k of Object.keys(buckets)){
+  $('#'+k+'Bills').onchange=e=>{
+   const skipped=[];
+   for(const file of e.target.files){
+    if(!/\.xlsx?$/i.test(file.name)||file.name.startsWith('~$')||!file.size){skipped.push(file.name+' 不是有效的 Excel');continue}
+    if(selectedBills().some(f=>file.name===f.name&&file.size===f.blob.size&&file.lastModified===f.blob.lastModified)){skipped.push(file.name+' 已选择');continue}
+    buckets[k].push(file)
+   }
+   e.target.value='';refreshFiles();billStatus(skipped.join('，'),!!skipped.length)
+  }
+ }
+ $('#billBuild').onclick=()=>importFiles(selectedBills(),years.value)
+}
+async function importFiles(files,year){
+ if(job||!files.length)return;
+ const current=job={};
+ refreshFiles();billStatus('正在核对账单，请保持页面打开…');
+ function fail(message){if(job!==current)return;stopReading();billStatus(message+'。当前看板未更改。',true)}
+ try{
+  let stream=true;
+  try{new DecompressionStream('deflate-raw')}catch{stream=false}
+  for(const f of files){
+   f.legacy=/\.xls$/i.test(f.name)||!stream;
+   if(f.legacy&&f.blob.size>45*1024*1024)throw Error('请使用新版 Chrome 或 Edge 打开 .xlsx 大账单')
+  }
+  const lib=files.some(f=>f.legacy)?await getExcelSource():'';
+  if(current!==job)return;
+  const src=new Blob([lib,'\n;(',uploadWorkerMain.toString(),')();'],{type:'text/javascript'});
+  current.url=URL.createObjectURL(src);
+  const worker=current.worker=new Worker(current.url);
+  worker.onerror=e=>fail(e.message||'导入中断，请检查文件格式或按月拆分');
+  worker.onmessageerror=()=>fail('浏览器无法读取文件，请重新选择');
+  worker.onmessage=({data:msg})=>{
+   if(current!==job)return;
+   if(msg.type==='ready'){worker.postMessage({files,year});return}
+   if(msg.type==='progress')return billStatus(msg.text);
+   if(msg.type==='error')return fail(msg.message);
+   if(msg.type!=='done')return;
+   const previous=RAW,previousImport=imported;
+   try{
+    imported=msg.data;showDataset(imported);
+    buckets.ele=[];buckets.mt=[];stopReading();$('#billDialog').close();
+    toast('已生成 '+datasetLabel(RAW)+'看板，纳入 '+whole.format(msg.rows)+' 行，剔除 '+whole.format(msg.excludedRows)+' 行。')
+   }catch(e){imported=previousImport;showDataset(previous);fail('显示失败，'+e.message)}
+  }
+ }catch(err){fail(err.message)}
+}
 function saveLocal(blob,name){
  const link=document.createElement('a'),url=URL.createObjectURL(blob);
  link.download=name;link.href=url;document.body.appendChild(link);link.click();link.remove();
