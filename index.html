@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="board-revision" content="1798020487661">
+<meta name="board-revision" content="1798021564125">
 <title>2026 年 O2O 优惠券 ROI 看板</title>
 <style>
 :root{--ink:#20242b;--ink2:#353a42;--muted:#565e67;--line:#e6e8eb;--paper:#f4f5f7;--card:#fff;--gold:#b18b55;--gold-soft:#f4ede2;--green:#1f5f4d;--red:#c45552;--blue:#617b9d;--shadow:0 2px 10px rgba(32,36,43,.045)}
@@ -96,9 +96,9 @@ nav.years{display:flex;align-items:center;gap:4px;margin:0 0 12px;background:#e6
 
 .table-panel .table-head{gap:8px 16px;flex-wrap:wrap}
 .table-panel .table-count{margin:0}
-.decision-note{margin:0 16px 12px;font-size:12px;line-height:1.7;color:#3c5355}
-.decision-note summary{cursor:pointer;color:#19594b;font-weight:600}
-.decision-note p{margin:5px 0}
+
+
+
 #couponTable{min-width:1100px;table-layout:auto;font-variant-numeric:tabular-nums}
 #couponTable th button,#couponTable td{padding-left:9px;padding-right:9px}
 #couponTable th:first-child button,#couponTable td:first-child{padding-left:15px}
@@ -111,11 +111,24 @@ nav.years{display:flex;align-items:center;gap:4px;margin:0 0 12px;background:#e6
 #couponTable .portion:after{content:'';position:absolute;bottom:4px;left:10px;right:10px;height:3px;border-radius:3px;background:linear-gradient(to right,var(--bar) var(--part),#edf1f1 var(--part))}
 #couponTable .sales{--bar:#517893}
 #couponTable .spend{--bar:#b18b55}
-#couponTable .idea,#couponTable th:last-child{text-align:left;padding-left:14px}
-#couponTable .idea{font-weight:600;color:#556676}
-#couponTable .idea.good{color:#126447}
-#couponTable .idea.watch{color:#985724}
+
+
+
+
 @media(max-width:670px){.table-panel .table-count{order:3;width:100%}.decision-note{font-size:12px}}
+
+#investment{scroll-margin-top:14px}
+#review{margin:2px 16px 10px;padding:9px 14px;background:#f0f7f5;border-left:3px solid #297362;border-radius:4px;color:#233d3a;font-size:13px;line-height:1.7}
+#review p{margin:4px 0;display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:8px;overflow-wrap:anywhere}
+#review b,.jump-report{color:#15594c}
+#review p:last-child{padding-top:6px;border-top:1px solid #d5e6e1}
+.jump-report{background:none;border:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;padding:5px}
+.jump-report:hover{text-decoration:underline}
+.filter-head{flex-wrap:wrap;gap:4px}
+.decision-note{font-size:12px;line-height:1.6;color:#52605e;margin:0 16px 10px}
+.decision-note i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 0}
+#couponTable{min-width:985px}
+@media(max-width:640px){#review{margin:0 10px 10px;padding:7px 10px}#review p{display:block}#review b{display:block}.filter-hint{display:none}}
 </style>
 </head>
 <body>
@@ -161,8 +174,8 @@ nav.years{display:flex;align-items:center;gap:4px;margin:0 0 12px;background:#e6
  </div>
 </dialog>
 <section class="kpis" id="kpis"><article class="kpi"><div class="kpi-label">GMV 总额 <span>两平台合计</span></div><div class="kpi-value">¥206,345,170</div><div class="kpi-note">账单商品成交金额，逆向按原账单符号冲减</div></article><article class="kpi"><div class="kpi-label">净券成本（含税） <span>原券费 × 1.06</span></div><div class="kpi-value">¥30,994,128</div><div class="kpi-note">原券费统一加计 6% 税费，逆向冲回同步计入</div></article><article class="kpi roi"><div class="kpi-label">整体 ROI <span>GMV ÷ 含税净券成本</span></div><div class="kpi-value">6.66</div><div class="kpi-note">以筛选后的合计金额加权计算</div></article><article class="kpi"><div class="kpi-label">券型数量 <span>门槛-面额</span></div><div class="kpi-value">83</div><div class="kpi-note">同券型跨活动、跨月合并</div></article></section>
-<section class="filter-panel">
-  <div class="filter-head"><div class="section-title">分析范围</div><div class="filter-hint">以下筛选同步影响指标、图表与明细</div></div>
+<section class="filter-panel" id="analysisFilters">
+  <div class="filter-head"><div class="section-title">分析范围</div><div class="filter-hint">以下筛选同步影响指标、图表与明细</div><button id="toReview" class="jump-report" type="button">查看投入产出与建议 ↓</button></div>
   <div class="filter-row">
     <div class="platform-filter"><div class="filter-label">平台</div><div class="seg" id="platforms"><button data-p="all" class="on">全部平台</button><button data-p="饿了么">饿了么</button><button data-p="美团">美团</button></div></div>
     <div><div class="filter-label">月份</div><details class="multi" id="monthsMenu"><summary>月份：全部</summary><div class="menu"></div></details></div>
@@ -187,17 +200,17 @@ nav.years{display:flex;align-items:center;gap:4px;margin:0 0 12px;background:#e6
 <summary style="color:#175848">RT 大润发 · GMV 核对说明</summary>
 <div>RT 仅统计大润发。RKA 包含北国超市、唐山百货等商户，单独统计。</div>
 <div id="rtNote"></div></details>
-<section class="panel table-panel">
+<section class="panel table-panel" id="investment">
   <div class="table-head"><div class="panel-title">券型投入产出分析</div><div id="tableCount" class="table-count"></div><button class="png-btn" data-png="couponTable">↓ 导出 PNG</button></div>
-  <details class="decision-note"><summary>对比成交和补贴占比，查看投放建议的判断依据</summary>
-  <p>占比按当前筛选范围计算。蓝条为 GMV 占比，金条为含税券补贴占比。各行取整后相加可能不等于 100%。点击券型行后，仅看该券，占比会随之变化。</p>
-  <p>仅比较有记录、含税净券成本大于零且 GMV 非负的月份。至少 2 个有效月才显示最高和最低 ROI 月。并列按两位小数判断，悬停查看全部月份。原始冲减仍计入所选期合计。</p>
-  <p>稳定性按各有效月 ROI 的总体标准差除以月均值计算。至少 3 个有效月且均值大于零才评级。变异系数 ≤10% 为稳定，超过 10% 至 25% 为一般，超过 25% 为波动大。点击稳定性表头按变异系数排序，越小越稳定。</p>
-  <p>投放建议只用于复盘。先核对非正金额，样本不足时积累数据，波动大时先排查。比较多券时，所选期 ROI 与整体的相对差距在 5% 以内则维持观察，低于整体超过 5% 则复核补贴。高于整体超过 5% 且稳定、补贴占比至少 1% 且无异常月，才建议分批测试增投，其他情况先小范围试投。悬停建议可查看原因。</p>
-  </details>
-  <div class="table-wrap"><table id="couponTable"><thead><tr><th data-sort="type"><button type="button">券型<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="gmv"><button type="button">GMV<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="cost"><button type="button">含税券补贴<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="roi"><button type="button">ROI<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="share"><button type="button">GMV 占比<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="costShare"><button type="button">补贴占比<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="best"><button type="button">最高 ROI 月<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="worst"><button type="button">最低 ROI 月<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="cv"><button type="button">ROI 稳定性<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="advice"><button type="button">投放建议<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th></tr></thead><tbody></tbody><tfoot><tr><td class="coupon">Total</td><td class="money-col">¥206,345,170</td><td class="money-col">¥30,994,128</td><td>6.66</td><td>100%</td><td>100%</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tfoot></table></div>
+  <div id="review" aria-live="polite" aria-atomic="true">
+    <p><b>当前情况</b><span id="nowText"></span></p>
+    <p><b>投入产出</b><span id="mixText"></span></p>
+    <p><b>建议</b><span id="nextText"></span></p>
+  </div>
+  <div class="decision-note"><i style="background:#517893"></i>GMV 占比　<i style="background:#b18b55"></i>含税补贴占比　占比按当前筛选范围计算，取整后合计可能不等于 100%。有效月不足 3 个不评级。<button class="jump-report" id="toFilters" type="button">返回筛选 ↑</button></div>
+  <div class="table-wrap"><table id="couponTable"><thead><tr><th data-sort="type"><button type="button">券型<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="gmv"><button type="button">GMV<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="cost"><button type="button">含税券补贴<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="roi"><button type="button">ROI<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="share"><button type="button">GMV 占比<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="costShare"><button type="button">补贴占比<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="best"><button type="button">最高 ROI 月<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="worst"><button type="button">最低 ROI 月<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th><th data-sort="cv"><button type="button">ROI 稳定性<span class="sort-arrow" aria-hidden="true"> ↕</span></button></th></tr></thead><tbody></tbody><tfoot><tr><td class="coupon">Total</td><td class="money-col">¥206,345,170</td><td class="money-col">¥30,994,128</td><td>6.66</td><td>100%</td><td>100%</td><td>—</td><td>—</td><td>—</td></tr></tfoot></table></div>
 </section>
-<details class="method" id="methods"><summary>口径、来源与校验</summary><div class="method-body" id="methodBody"></div></details>
+<details class="method" id="methods"><summary>口径、来源与校验</summary><div class="method-body" id="methodBody"></div><div><b>券型投入产出</b>　仅将含税净券成本大于零且 GMV 非负的月份用于月度比较，所选期合计仍包含冲减。至少 2 个有效月显示最高和最低 ROI 月，悬停查看并列月份。至少 3 个有效月且月均 ROI 大于零时，按月度 ROI 总体标准差除以月均值评级。变异系数 ≤10% 为稳定，超过 10% 至 25% 为一般，超过 25% 为波动大。</div><div><b>建议依据</b>　按当前范围自动计算，仅供复盘。对比多券时，优先关注末月仍有成交和正补贴、累计至少 3 个有效月且补贴占比不低于 1% 的券。ROI 相比整体低逾 5% 时优先复核补贴占比超出成交占比最多的券。相比整体高逾 5%、表现稳定且无异常月份时，选择成交占比高出补贴占比最多的券小范围测试。</div></details>
 <div class="footer"><span id="footerLeft"></span><span>公开只读 · 金额单位为元</span></div>
 </div>
 
@@ -401,7 +414,7 @@ function sortDetails(){
 function reorderDetails(th){
  const key=th.dataset.sort;
  if(state.sort===key)state.dir*=-1;
- else{state.sort=key;state.dir=['type','cv','worst','advice'].includes(key)?1:-1}
+ else{state.sort=key;state.dir=['type','cv','worst'].includes(key)?1:-1}
  sortDetails();
  const body=$('#couponTable tbody');
  if(detailRows.length){
@@ -414,7 +427,7 @@ function totalsRow(d,months){
  const {g,c}=d.total;
  const ratio=roiText(roi(g,c));
  const prefix='<tr><td class="coupon">Total</td><td class="money-col">'+money(g)+'</td><td class="money-col">'+money(c)+'</td>';
- if(!months)return prefix+'<td>'+ratio+'</td><td>'+(g>0?'100%':'—')+'</td><td>'+(c>0?'100%':'—')+'</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+ if(!months)return prefix+'<td>'+ratio+'</td><td>'+(g>0?'100%':'—')+'</td><td>'+(c>0?'100%':'—')+'</td><td>—</td><td>—</td><td>—</td></tr>';
  const monthly=months.map(m=>{
   const x=d.byMonth[m];
   if(!x)return '<td>—</td>';
@@ -428,7 +441,7 @@ function shareText(n){
  return p>0&&p<.5?'<1%':p<0&&p>-.5?'负向不足1%':Math.round(p)+'%';
 }
 function analyzeCoupon(type,x,d){
- const ratio=roi(x.g,x.c),base=roi(d.total.g,d.total.c);
+ const ratio=roi(x.g,x.c);
  const share=d.total.g>0?x.g/d.total.g:null,costShare=d.total.c>0?x.c/d.total.c:null;
  const usable=[],ignored=[];
  for(const [m,items] of Object.entries(d.byMonthCoupon)){
@@ -449,26 +462,62 @@ function analyzeCoupon(type,x,d){
   const first=ties[0],label=first.slice(0,4)===usable.at(-1).m.slice(0,4)&&first.slice(0,4)===usable[0].m.slice(0,4)?Number(first.slice(5))+'月':first;
   return [label+(ties.length>1?'等'+ties.length+'个月':'')+' · '+roiText(value),ties.join('、')+'  ROI '+roiText(value)]
  }
- let advice,why,tone='neutral';
- if(x.c<=0||x.g<=0||base==null||d.total.c<=0||d.total.g<=0){
-  advice='核对账单';why='净补贴或 GMV 非正，请检查退款、冲减或缺失金额';
- }else if(n<3||cv==null){
-  advice='积累数据';why='有效月份不足或平均 ROI 为零，暂不判断增减';
- }else if(cv>.25){
-  advice='排查波动';tone='watch';why='先对比最高月和最低月的活动、品类与补贴';
- }else if(Object.keys(d.byCoupon).length<2){
-  advice='对比其他券';why='当前只有一种券，取消聚焦或扩大范围后再比较';
- }else if(Math.abs(ratio-base)<=base*.05){
-  advice='维持观察';why='该券 ROI 与当前整体的相对差距不超过 5%';
- }else if(ratio<base){
-  advice='复核补贴';tone='watch';why='ROI 较整体低逾 5%，检查补贴力度与品类结构';
- }else if(costShare<.01||cv>.1||ignored.length){
-  advice='小范围试投';why='ROI 高出整体逾 5%，但补贴规模小、波动偏高或有异常月份';
- }else{
-  advice='分批测试增投';tone='good';why='ROI 高出整体逾 5%，补贴占比不低于 1%，且月度表现稳定';
- }
  const note=(cv==null?'':('月度 ROI 变异系数 '+shareText(cv)+'。'))+'有效月份 '+n+' 个'+(ignored.length?'，未参与月度比较 '+ignored.join('、'):'');
- return {type,gmv:x.g,cost:x.c,roi:ratio,share,costShare,best,worst,high:extreme(best),low:extreme(worst),cv,stability,n,note,advice,why,tone}
+ return {type,gmv:x.g,cost:x.c,roi:ratio,share,costShare,best,worst,high:extreme(best),low:extreme(worst),cv,stability,n,note,excluded:ignored.length}
+}
+const reportFields=[['nowText','当前情况'],['mixText','投入产出'],['nextText','建议']];
+function periodReview(d,rows){
+ const {g,c}=d.total,base=roi(g,c);
+ const name=r=>r.type.replace(/^(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)$/,'满 $1 减 $2');
+ const sel=RAW.months.filter(m=>state.months.has(m)).sort(),end=sel.at(-1),prev=sel.at(-2);
+ const latest=d.byMonth[end],before=d.byMonth[prev];
+ const visible=m=>m.replace(/^(\d{4})-0?(\d+)$/,'$1 年 $2 月');
+ const monthNumber=m=>Number(m.slice(0,4))*12+Number(m.slice(-2));
+ if(!rows.length)return ['当前筛选范围没有账单记录。','暂无可比较的券型。','请放宽月份、商户或券型筛选。'];
+ const period=sel.length===1?visible(end):monthNumber(end)-monthNumber(sel[0])===sel.length-1&&end.slice(0,4)===sel[0].slice(0,4)?end.slice(0,4)+' 年 '+Number(sel[0].slice(-2))+'–'+Number(end.slice(-2))+' 月':'所选 '+sel.length+' 个月';
+ let now=period+'合计 GMV '+money(g)+'，含税券补贴 '+money(c)+'，整体 ROI '+roiText(base)+'。';
+ if(g<=0||c<=0)return [now,'净补贴或 GMV 不为正，占比不能用于评估投放。','先核对退货、补贴冲回及原始账单，再判断投放效果。'];
+ if(!latest)now+=visible(end)+'没有记录。';
+ else if(sel.length>1){
+  const tail=visible(end);
+  if(latest.c<=0||latest.g<0)now+=tail+'存在异常净额。';
+  else if(before&&before.c>0&&before.g>=0&&monthNumber(end)-monthNumber(prev)===1){
+   const delta=latest.g-before.g;
+   now+=tail+' GMV '+(Math.round(delta)===0?'与上月基本持平':'环比'+(delta>0?'增加 ':'减少 ')+money(Math.abs(delta)))+'，ROI 从 '+roiText(before.g/before.c)+' 变为 '+roiText(latest.g/latest.c)+'。';
+  }else now+=tail+' GMV '+money(latest.g)+'，ROI '+roiText(latest.g/latest.c)+'。';
+ }
+ const ordered=rows.slice().sort((a,b)=>b.gmv-a.gmv||couponCompare.compare(a.type,b.type)),lead=ordered[0];
+ const pair=r=>name(r)+' 的 GMV 占比 '+shareText(r.share)+'，补贴占比 '+shareText(r.costShare)+'，ROI '+roiText(r.roi);
+ const one=rows.length===1;
+ let mix=one?name(lead)+' 有 '+lead.n+' 个有效月。'+(lead.n>=2?'最高 ROI 为 '+lead.high[0]+'，最低为 '+lead.low[0]+'。':'暂不能比较月度高低。'):pair(lead)+'，成交额最高。';
+ if(!latest||latest.c<=0||latest.g<0)return [now,mix,'请先核对 '+visible(end)+'的账单覆盖范围和逆向冲减，再与其他月份比较。'];
+ if(one){
+  if(lead.n<3)return [now,mix,'至少选择 3 个有正补贴的有效月，再评估这张券的稳定性。'];
+  if(lead.cv>.25)return [now,mix,'月度回报波动较大。对照最高月与最低月的品类、平台和补贴力度，再考虑调整预算。'];
+  return [now,mix,'目前只看一种券。扩大券型范围，对比相同客户和月份下的补贴占比与 GMV 占比。'];
+ }
+ const active=ordered.filter(r=>r.cost>0&&r.gmv>0&&r.n>=3&&r.cv!=null&&d.byMonthCoupon[end]?.[r.type]?.c>0&&d.byMonthCoupon[end][r.type].g>0);
+ const weak=active.filter(r=>r.roi<base*.95&&r.costShare>=.01).sort((a,b)=>(b.costShare-b.share)-(a.costShare-a.share))[0];
+ const strong=active.filter(r=>r.roi>base*1.05&&r.costShare>=.01&&r.cv<=.1&&!r.excluded).sort((a,b)=>(b.share-b.costShare)-(a.share-a.costShare))[0];
+ const volatile=active.find(r=>r.cv>.25&&r.costShare>=.01);
+ const extra=weak&&weak!==lead?weak:strong&&strong!==lead?strong:null;
+ if(extra)mix+=pair(extra)+'。';
+ const short=ordered.find(r=>r.roi>base*1.05&&r.costShare>=.01&&r.n>0&&r.n<3&&r.cost>0&&r.gmv>0);
+ const past=ordered.find(r=>r.roi>base*1.05&&r.costShare>=.01&&r.n>=3&&r.cost>0&&r.gmv>0&&!d.byMonthCoupon[end]?.[r.type]);
+ let next;
+ if(!active.length)next=short?name(short)+' 的 ROI 为 '+roiText(short.roi)+'，但仅有 '+short.n+' 个有效月。建议再看相同平台和品类下的其他月份，暂不追加预算。':'样本不足。先查看'+name(lead)+' 在其他月份的表现，至少有 3 个有效月后再评估稳定性。';
+ else if(weak){
+  next='优先复核'+name(weak)+' 的补贴力度，其 ROI 比整体低 '+Math.round((1-weak.roi/base)*100)+'%。';
+  next+=strong?'可在同平台、同品类小范围测试'+name(strong)+'（ROI '+roiText(strong.roi)+'），观察成交能否保持。':'按平台或品类查找低回报来源，再决定是否调整预算。';
+ }else if(strong)next=name(strong)+' 有 '+strong.n+' 个有效月，回报稳定且高于整体。建议在同平台、同品类小范围测试，跟踪 GMV 和补贴变化。';
+ else if(volatile)next='先检查'+name(volatile)+' 的月度波动，比较最高月和最低月的品类结构及补贴力度。';
+ else if(past)next=name(past)+' 的所选期 ROI 为 '+roiText(past.roi)+'，但 '+visible(end)+'没有记录。先核对该月的活动安排和账单，再判断是否复投。';
+ else next='暂不调整预算。优先跟踪'+name(lead)+' 的 GMV 和补贴占比，下次更新后再比较。';
+ return [now,mix,next];
+}
+function showReview(d,rows){
+ const lines=periodReview(d,rows);
+ reportFields.forEach(([id],i)=>{$('#'+id).textContent=lines[i]});
 }
 function detailHtml(x){
  const part=(v,k)=>'<td class="portion '+k+'" style="--part:'+Math.min(100,Math.max(0,(v||0)*100))+'%">'+safe(shareText(v))+'</td>';
@@ -476,15 +525,15 @@ function detailHtml(x){
  return '<tr class="'+(state.type===x.type?'selected':'')+'" data-type="'+safe(x.type)+'">'+
  '<td class="type">'+safe(x.type)+'</td><td>'+money(x.gmv)+'</td><td>'+money(x.cost)+'</td><td class="roi'+(x.roi!=null&&x.roi<0?' neg':'')+'">'+roiText(x.roi)+'</td>'+
  part(x.share,'sales')+part(x.costShare,'spend')+peak(x.high)+peak(x.low)+
- '<td title="'+safe(x.note)+'">'+x.stability+' · '+x.n+'个月</td><td class="idea '+x.tone+'" title="'+safe(x.why)+'">'+x.advice+'</td></tr>'
+ '<td title="'+safe(x.note)+'">'+x.stability+' · '+x.n+'个月</td></tr>'
 }
 function renderTable(d){
  const rows=Object.entries(d.byCoupon).map(([type,x])=>analyzeCoupon(type,x,d));
- detailRows=rows;sortDetails();
+ detailRows=rows;sortDetails();showReview(d,rows);
  $('#tableCount').textContent=whole.format(rows.length)+' 种券型 · 整体 ROI '+roiText(roi(d.total.g,d.total.c))+' · 点击行聚焦';
  const body=$('#couponTable tbody');
  $('#couponTable tfoot').innerHTML=totalsRow(d);
- body.innerHTML=rows.length?rows.map(detailHtml).join(''):'<tr><td colspan="10" class="no-data">当前筛选下没有数据</td></tr>';
+ body.innerHTML=rows.length?rows.map(detailHtml).join(''):'<tr><td colspan="9" class="no-data">当前筛选下没有数据</td></tr>';
  body.querySelectorAll('tr[data-type]').forEach(tr=>tr.onclick=()=>{if(state.type===tr.dataset.type)return clearCouponFocus();state.type=tr.dataset.type;renderAll()});
 }
 function renderRoiMatrix(d,preview=false,reorder=false){
@@ -542,7 +591,10 @@ function renderMethods(){
 function renderAll(){
  renderSource();
 const d=rollup();renderKpis(d);renderRoiMatrix(d);renderTable(d);renderActive();renderMethods();renderCharts(d)}
-function init(){buildFilters();renderAll();document.querySelectorAll('#platforms button').forEach(b=>b.onclick=()=>{state.platform=b.dataset.p;document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});$('#threshold').onchange=e=>{state.threshold=e.target.value;renderAll()};let inputTimer;$('#typeSearch').oninput=e=>{state.search=e.target.value.trim();clearTimeout(inputTimer);inputTimer=setTimeout(renderAll,120)};$('#resetFilters').onclick=()=>{state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;$('#threshold').value='all';$('#typeSearch').value='';buildFilters();renderAll()};$('#couponTable thead').onclick=e=>{const th=e.target.closest('th[data-sort]');if(th)reorderDetails(th)};
+function init(){
+ $('#toReview').onclick=()=>$('#investment').scrollIntoView({block:'start'});
+ $('#toFilters').onclick=()=>$('#analysisFilters').scrollIntoView({block:'start'});
+ buildFilters();renderAll();document.querySelectorAll('#platforms button').forEach(b=>b.onclick=()=>{state.platform=b.dataset.p;document.querySelectorAll('#platforms button').forEach(x=>x.classList.toggle('on',x===b));renderAll()});$('#threshold').onchange=e=>{state.threshold=e.target.value;renderAll()};let inputTimer;$('#typeSearch').oninput=e=>{state.search=e.target.value.trim();clearTimeout(inputTimer);inputTimer=setTimeout(renderAll,120)};$('#resetFilters').onclick=()=>{state.months=allSelected(RAW.months);state.merchants=allSelected(RAW.merchants);state.categories=allSelected(RAW.categories);state.threshold='all';state.search='';state.type=null;$('#threshold').value='all';$('#typeSearch').value='';buildFilters();renderAll()};$('#couponTable thead').onclick=e=>{const th=e.target.closest('th[data-sort]');if(th)reorderDetails(th)};
  let frame=0;
  window.addEventListener('resize',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;Object.values(charts).forEach(c=>c.resize())})});
  setupImport();
@@ -849,6 +901,7 @@ async function importFiles(files,year){
    try{
     imported=msg.data;showDataset(imported);
     buckets.ele=[];buckets.mt=[];stopReading();$('#billDialog').close();
+    $('#investment').scrollIntoView?.({block:'start'});
     toast('已生成 '+datasetLabel(RAW)+'看板，纳入 '+whole.format(msg.rows)+' 行，剔除 '+whole.format(msg.excludedRows)+' 行。')
    }catch(e){imported=previousImport;showDataset(previous);fail('显示失败，'+e.message)}
   }
@@ -907,7 +960,20 @@ async function exportReport(key){
  font(15);const lines=[''];
  for(const ch of info){if(ctx.measureText(lines.at(-1)+ch).width>inner-8)lines.push('');lines[lines.length-1]+=ch}
  const header=86+lines.length*24;
- let height=header+(all?108:0)+52;
+ const reviewLines=[];
+ if(sections.includes('couponTable')){
+  font(16);
+  for(const [id,title] of reportFields){
+   let chunk='',start=true;
+   for(const ch of $('#'+id).textContent){
+    if(ctx.measureText(chunk+ch).width>inner-135){reviewLines.push([start?title:'',chunk]);chunk='';start=false}
+    chunk+=ch
+   }
+   reviewLines.push([start?title:'',chunk])
+  }
+ }
+ const reportHeight=reviewLines.length?reviewLines.length*28+24:0;
+ let height=header+(all?108:0)+52+reportHeight;
  const parts=sections.map(id=>{
   const table=id==='chartRow'?null:$('#'+id),rows=table?.rows?[...table.rows]:null;
   const ids=id==='chartRow'?graphs:[id];
@@ -937,18 +1003,26 @@ async function exportReport(key){
   if(id==='couponTable')label('有效月不足 3 个不评级   ·   月度 ROI 变异系数 ≤10% 稳定，>25% 波动大   ·   对比当前整体 ROI，建议仅供复盘',w-pad,y+30,14,'#53616c',false,'right',inner-245);
   if(id==='roiMatrix')label('ROI    < 1 红    1 至 < 3 灰    3 至 < 6 金    ≥ 6 绿    — 无成本或无数据',w-pad,y+30,14,'#53616c',false,'right',inner-255);
   if(rows){
+   const offset=id==='couponTable'?reportHeight:0;
+   if(offset){
+    rect(pad,y+49,inner,offset-8,'#eff7f4');
+    rect(pad,y+49,3,offset-8,'#297362');
+    reviewLines.forEach(([title,body],i)=>{
+     label(title,pad+15,y+71+i*28,16,'#175848',true);
+     label(body,pad+104,y+71+i*28,16,'#233d3a',false,'left',inner-118)
+    })
+   }
    const n=rows[0].cells.length;
-   const weights=id==='roiMatrix'?[112,155,185,...months.map(()=>89),108]:[120,150,154,92,122,122,166,166,165,163];
+   const weights=id==='roiMatrix'?[112,155,185,...months.map(()=>89),108]:[120,150,154,92,122,122,166,166,165];
    const unit=inner/weights.reduce((a,b)=>a+b,0);
    rows.forEach((row,i)=>{
-    let x=pad;const top=y+53+i*35;
+    let x=pad;const top=y+53+offset+i*35;
     const totalRow=row.parentElement?.tagName==='TFOOT';
     rect(x,top,inner,35,totalRow?'#e1f0eb':i===0?'#e8eef1':i%2?'#fff':'#f5f7f9');
     for(const cell of row.cells){
      const width=cell.colSpan===n?inner:unit*weights[cell.cellIndex],chip=cell.querySelector('.roi-cell');
      let color=totalRow?'#124f41':'#253240';
      if(chip){const s=getComputedStyle(chip);rect(x+3,top+3,width-6,29,s.backgroundColor);color=s.color}
-     if(id==='couponTable'&&cell.cellIndex===9&&i&&!totalRow)color=cell.textContent.includes('增投')?'#126447':/排查|复核/.test(cell.textContent)?'#985724':'#556676';
      label(cell.textContent.trim(),x+width/2,top+18,15,color,totalRow||!i||!!chip||cell.cellIndex===0,'center',width-10);x+=width
     }
    })
@@ -966,7 +1040,7 @@ async function exportReport(key){
     img.width=0;
    });
   }
-  y+=h;
+  y+=h+(id==='couponTable'?reportHeight:0);
  }
  label('券补贴含 6% 税费   ·   ROI = GMV ÷ 含税净券成本   ·   金额单位为元',pad,y+24,14,'#53616c');
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
