@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<meta name="board-revision" content="1797579861748">
+<meta name="board-revision" content="1798013635093">
 <title>2025 年 O2O 优惠券 ROI 看板</title>
 <style>
 :root{--ink:#20242b;--ink2:#353a42;--muted:#565e67;--line:#e6e8eb;--paper:#f4f5f7;--card:#fff;--gold:#b18b55;--gold-soft:#f4ede2;--green:#1f5f4d;--red:#c45552;--blue:#617b9d;--shadow:0 2px 10px rgba(32,36,43,.045)}
@@ -100,7 +100,7 @@ nav.years{display:flex;align-items:center;gap:4px;margin:0 0 12px;background:#e6
 <nav class="years" aria-label="按年份切换券看板"><a href="./">2026 年看板</a><a href="./2025.html" aria-current="page">2025 年看板</a></nav>
 <header class="hero">
   <div><div class="eyebrow">O2O · COUPON PERFORMANCE</div><div class="title">2025 年优惠券 GMV &amp; ROI 看板</div><div class="subtitle" id="subtitle">2025-01 至 2025-12｜美团 × 饿了么｜各券每月 ROI 横向对比</div></div>
-  <div class="hero-right"><span id="sourcePill" class="source-pill">纳入分析 957,503 行 · 已剔除 633 行未识别券</span><button id="uploadBtn" type="button" class="btn primary">更新看板 · 导入 Excel</button><button class="btn subtle" id="shareBoard">复制固定网址</button><button class="btn subtle" hidden id="downloadHtml" title="下载当前数据集的完整看板">下载看板 HTML</button><button class="btn" data-png="all" title="导出当前筛选下全部表格和图表">导出整页 PNG</button></div>
+  <div class="hero-right"><span id="sourcePill" class="source-pill">纳入分析 957,503 行 · 已剔除 633 行未识别券</span><button id="uploadBtn" type="button" class="btn primary">更新看板 · 导入 Excel</button><button class="btn subtle" id="shareBoard">复制固定网址</button><button class="btn subtle" hidden id="downloadHtml" title="下载当前数据集的完整看板">下载看板 HTML</button><button class="btn" data-png="all" title="按当前筛选导出完整表格，月度趋势、品类和商户排行横向并排">导出整页 PNG</button></div>
 </header><section id="dataSwitch" hidden>
  <div class="ds-options"><strong>切换看板</strong><button id="showBuiltIn" type="button"></button><button id="showImport" type="button"></button></div>
  <span id="dataHint"></span>
@@ -810,21 +810,24 @@ function setupDownloads(){
 async function exportReport(key){
 
  const names={all:'优惠券 GMV 与 ROI 看板',roiMatrix:'月度券型 ROI 对比',chartMonth:'月度 GMV 与 ROI 趋势',chartCategory:'品类 GMV 排行',chartMerchant:'商户 GMV 排行',couponTable:'券型明细'};
- const all=key==='all',sections=all?Object.keys(names).slice(1):[key];
+ const all=key==='all',graphs=['chartMonth','chartCategory','chartMerchant'];
+ const sections=all?['roiMatrix','chartRow','couponTable']:[key];
  const months=RAW.months.filter(m=>state.months.has(m));
  const scope=(items,set)=>items.length===set.size?'全部':items.filter(x=>set.has(x)).join('、')||'无';
  const period=months.length===RAW.months.length&&months.length>1&&months.every((m,i)=>!i||Date.parse(m+'-01')-Date.parse(months[i-1]+'-01')<=31*86400000)?months[0]+' 至 '+months.at(-1):months.join('、')||'未选月份';
- const info=[period,state.platform==='all'?RAW.platforms.join(' / '):state.platform,'商户 '+scope(RAW.merchants,state.merchants),'品类 '+scope(RAW.categories,state.categories),$('#threshold').selectedOptions[0].textContent,state.search&&'搜索 '+state.search,state.type&&'券型 '+state.type].filter(Boolean).join('   ·   ');
+ const info=[period,state.platform==='all'?RAW.platforms.join(' / '):state.platform,'商户 '+(state.merchants.size===1?[...state.merchants].map(k=>Object.hasOwn(MERCHANT_NAME,k)?k+' · '+MERCHANT_NAME[k]:k).join(''):scope(RAW.merchants,state.merchants)),'品类 '+scope(RAW.categories,state.categories),$('#threshold').selectedOptions[0].textContent,state.search&&'搜索 '+state.search,state.type&&'券型 '+state.type].filter(Boolean).join('   ·   ');
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  const font=(size,bold)=>ctx.font=(bold?'600 ':'400 ')+size+'px "PingFang SC","Microsoft YaHei",sans-serif';
- const w=Math.max(all?1440:1080,sections.includes('roiMatrix')?560+months.length*89:0),pad=32,inner=w-64;
+ const w=Math.max(all?1680:1080,sections.includes('roiMatrix')?560+months.length*89:0),pad=32,inner=w-64;
  font(15);const lines=[''];
  for(const ch of info){if(ctx.measureText(lines.at(-1)+ch).width>inner-8)lines.push('');lines[lines.length-1]+=ch}
  const header=86+lines.length*24;
  let height=header+(all?108:0)+52;
  const parts=sections.map(id=>{
-  const table=$('#'+id),rows=table.rows?[...table.rows]:null;
-  const h=rows?rows.length*35+60:all?370:460;
+  const table=id==='chartRow'?null:$('#'+id),rows=table?.rows?[...table.rows]:null;
+  const ids=id==='chartRow'?graphs:[id];
+  const minGraphHeight=rows?0:Math.max(...ids.map(k=>parseInt($('#'+k).style.minHeight)||0));
+  const h=rows?rows.length*35+60:Math.max(all?348:460,minGraphHeight+78);
   height+=h;return {id,rows,h};
  });
  const scale=Math.min(2,15000/height,15000/w,Math.sqrt(15000000/(height*w)));
@@ -845,7 +848,7 @@ async function exportReport(key){
   });y+=108;
  }
  for(const {id,rows,h} of parts){
-  if(all)label(names[id],pad,y+30,20,'#23303d',true);
+  if(all&&rows)label(names[id],pad,y+30,20,'#23303d',true);
   if(id==='roiMatrix')label('ROI    < 1 红    1 至 < 3 灰    3 至 < 6 金    ≥ 6 绿    — 无成本或无数据',w-pad,y+30,14,'#53616c',false,'right',inner-255);
   if(rows){
    const n=rows[0].cells.length;
@@ -863,10 +866,18 @@ async function exportReport(key){
     }
    })
   }else{
-   const img=charts[id].exportImage(Math.min(860,inner),h-66);
-   const k=Math.min(inner/img.width,(h-66)/img.height);
-   ctx.drawImage(img,(w-img.width*k)/2,y+51,img.width*k,img.height*k);
-   img.width=0;
+   const group=id==='chartRow'?graphs:[id];
+   const gap=32, col=(inner-gap*(group.length-1))/group.length;
+   group.forEach((key,i)=>{
+    const x=pad+i*(col+gap), cw=Math.min(col,860), ch=h-66;
+    if(all){
+     label(names[key],x,y+30,20,'#23303d',true,'left',col);
+     if(i)rect(x-gap/2,y+19,1,h-30,'#e4e9eb');
+    }
+    const img=charts[key].exportImage(cw,ch);
+    ctx.drawImage(img,x+(col-cw)/2,y+51,cw,ch);
+    img.width=0;
+   });
   }
   y+=h;
  }
